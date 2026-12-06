@@ -1,6 +1,6 @@
 # Critical Making Project
 
-ENGL290. A short first-person game about scrolling, made in Unity
+ENGL290. A short first person game about scrolling, made in Unity
 
 Play it here: https://kcyle.github.io/critical-making-project/
 
