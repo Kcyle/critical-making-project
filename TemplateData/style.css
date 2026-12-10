@@ -14,3 +14,19 @@ body { padding: 0; margin: 0 }
 #unity-build-title { float: right; margin-right: 10px; line-height: 38px; font-family: arial; font-size: 18px }
 #unity-fullscreen-button { cursor:pointer; float: right; width: 38px; height: 38px; background: url('fullscreen-button.png') no-repeat center }
 #unity-warning { position: absolute; left: 50%; top: 5%; transform: translate(-50%); background: white; padding: 10px; display: none }
+
+#intro { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: #eeede9 }
+#intro-card { display: flex; flex-direction: column; align-items: center }
+#intro-name { display: flex; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 800; font-size: clamp(44px, 11vw, 132px); letter-spacing: -0.02em; line-height: 1; color: #111 }
+#intro-name span { display: inline-block; animation: intro-letter .8s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 55ms) both }
+#intro-name .gap { width: .26em; animation: none }
+#intro-line { align-self: stretch; height: 2px; margin-top: .45em; background: rgba(0, 0, 0, .1); overflow: hidden }
+#intro-fill { height: 100%; background: #111; transform: scaleX(0); transform-origin: left; transition: transform .35s ease }
+#intro-unity { width: 103px; height: 38px; margin-top: 24px; background: url('unity-logo-title-footer.png') no-repeat center; opacity: 0; animation: intro-fade .8s ease .7s forwards }
+#intro.done { animation: intro-out 1s cubic-bezier(.65, 0, .2, 1) forwards }
+#intro.done #intro-card { animation: intro-shrink 1s cubic-bezier(.65, 0, .2, 1) forwards }
+@keyframes intro-letter { from { opacity: 0; transform: translateY(.35em); filter: blur(8px) } to { opacity: 1; transform: none; filter: none } }
+@keyframes intro-fade { to { opacity: .75 } }
+@keyframes intro-out { 0% { clip-path: inset(0 round 0) } 65% { clip-path: inset(32% 30% round 28px); opacity: 1 } 100% { clip-path: inset(32% 30% round 28px); opacity: 0 } }
+@keyframes intro-shrink { 65%, 100% { transform: scale(.5) } }
+@media (prefers-reduced-motion: reduce) { #intro-name span, #intro-unity { animation: none; opacity: 1 } #intro.done { animation: intro-fade-out .4s forwards } @keyframes intro-fade-out { to { opacity: 0 } } }

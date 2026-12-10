@@ -10,17 +10,18 @@
   <body>
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
-        </div>
-      </div>
       <div id="unity-warning"> </div>
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
         <div id="unity-build-title">Critical Making Project</div>
+      </div>
+    </div>
+    <div id="intro">
+      <div id="intro-card">
+        <div id="intro-name"><span style="--i:0">K</span><span style="--i:1">Y</span><span style="--i:2">L</span><span style="--i:3">E</span><span class="gap"></span><span style="--i:5">G</span><span style="--i:6">O</span><span style="--i:7">H</span></div>
+        <div id="intro-line"><div id="intro-fill"></div></div>
+        <div id="intro-unity"></div>
       </div>
     </div>
     <script>
@@ -107,15 +108,18 @@
         canvas.className = "unity-mobile";
       }
 
-      document.querySelector("#unity-loading-bar").style.display = "block";
-
       var script = document.createElement("script");
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
-          document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
+          document.querySelector("#intro-fill").style.transform = "scaleX(" + progress + ")";
               }).then((unityInstance) => {
-                document.querySelector("#unity-loading-bar").style.display = "none";
+                var intro = document.querySelector("#intro");
+                document.querySelector("#intro-fill").style.transform = "scaleX(1)";
+                setTimeout(() => {
+                  intro.classList.add("done");
+                  setTimeout(() => intro.remove(), 1200);
+                }, Math.max(400, 2200 - performance.now()));
                 document.querySelector("#unity-fullscreen-button").onclick = () => {
                   unityInstance.SetFullscreen(1);
                 };
